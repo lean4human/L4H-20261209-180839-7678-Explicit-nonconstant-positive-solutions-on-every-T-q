@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-180839-7678-Explicit-nonconstant-positive-solutions-on-every-T-q",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For a graph with positive symmetric edge lengths $\\ell_{ij}$, put $c_i=\\sum_{j\\sim i}\\ell_{ij}^{-1}$, $d_i=\\sum_{j\\sim i}\\ell_{ij}^{-2}$, $R_i=c_i/d_i$. A positive solution is a positive symmetric length assignment with $E_{ij}=\\frac{R_i^2+R_j^2}{\\ell_{ij}}-R_i-R_j=0$ on every edge. $T_q$ is the infinite $(q+1)$-regular tree. Fix an integer $q\\ge2$, $t>0$, $r>0$ with $r\\ne1$. Put $s_n=tr^n$ and $a=\\frac{r^2+1}{r+1}$. Take a bi-infinite spine $(v_n)_{n\\in\\mathbb Z}$ and attach to each $v_n$ exactly $q-1$ disjoint rooted $q$-ary trees. Give the spine edge $v_nv_{n+1}$ length $as_n$, and give every branch edge at $v_n$ (attachment edge included) length $s_n$. Then the graph is a tree in which every vertex has $q+1$ neighbours, the lengths form a positive solution, $R_{v_n}=s_n$ and $R_i=s_n$ at every vertex of a branch attached at $v_n$, and the lengths are not all equal.",
+          "title": "Explicit nonconstant positive solutions on every T_q",
+          "value": "Huang–Stoica–Xia–Zhong conjectured that positive solutions of their tree equations of motion are constant. Explicit solutions test this directly, and here every branch vertex has equal incident lengths, which defeats the local-equality version of the conjecture.\n\nThe proof is a direct computation. The identity $a(r+1)=r^2+1$ gives $R_{v_n}=s_n$, and branch vertices see equal incident lengths, so their ratio is $s_n$. The residual $E_{ij}$ is then checked on the three edge types: spine, attachment and branch. Since $r\\ne1$, the spine lengths differ."
+        },
+        "zh": {
+          "statement": "对于边长 $\\ell_{ij}>0$ 对称的图,记 $c_i=\\sum_{j\\sim i}\\ell_{ij}^{-1}$,$d_i=\\sum_{j\\sim i}\\ell_{ij}^{-2}$,$R_i=c_i/d_i$。正解指满足正性与对称性、且在每条边上 $E_{ij}=\\frac{R_i^2+R_j^2}{\\ell_{ij}}-R_i-R_j=0$ 的边长赋值。$T_q$ 是无穷 $(q+1)$-正则树。固定整数 $q\\ge2$、$t>0$、$r>0$ 且 $r\\ne1$。令 $s_n=tr^n$,$a=\\frac{r^2+1}{r+1}$。取双向无穷脊 $(v_n)_{n\\in\\mathbb Z}$,并在每个 $v_n$ 上恰好接 $q-1$ 棵互不相交的有根 $q$ 叉树。脊边 $v_nv_{n+1}$ 的长度为 $as_n$,$v_n$ 处每条分支边(含连接边)的长度为 $s_n$。则该图是每个顶点恰有 $q+1$ 个邻点的树,这些长度构成正解,$R_{v_n}=s_n$,且接在 $v_n$ 上的分支的每个顶点处 $R_i=s_n$,而边长并非全部相等。",
+          "title": "每个 T_q 上的显式非常数正解",
+          "value": "Huang–Stoica–Xia–Zhong 猜想其树运动方程的正解必为常数。显式解可直接检验该猜想;这里每个分支顶点的关联边长相等,从而推翻了“局部相等”版本的猜想。\n\n证明是直接计算。恒等式 $a(r+1)=r^2+1$ 给出 $R_{v_n}=s_n$;分支顶点的关联边长相等,故其比值为 $s_n$。然后在脊边、连接边和分支边三类边上验证残差 $E_{ij}=0$。由于 $r\\ne1$,脊边长度互不相同。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "quote_1: bytes 2705..3308 sha256 0bc9b15cd0554a1c40f12544053f6f30d99060a92168e3022d52175eb4cee503; quote_2: bytes 2121..2215 sha256 0aac3d7c178285cd5a139ababba475605d03204f7e43214d93b647853767ec38; quote_3: bytes 2565..2615 sha256 59835c93e189cd15bf1502edf34b782a19be91773dfaa02bfb405f0fd4a5cc0a",
+        "path": "README.md",
+        "prior_credit": "{\"authors\": [{\"affiliation\": \"ChronoAI Pte Ltd, Singapore\", \"name\": \"Haobo Ma\"}, {\"affiliation\": \"National University of Singapore; ChronoAI Pte Ltd, Singapore\", \"name\": \"Wenlin Zhang\"}], \"concept_doi\": \"10.5281/zenodo.23935003\", \"current_version\": 2, \"doi\": \"10.5281/zenodo.23935004\", \"license\": \"CC-BY-4.0\", \"source\": {\"bytes\": 14150, \"sha256\": \"2a6ba6d8f60e700da4b7252088e84ce50bb4ea230d1b4152bbb3250254a1c25a\", \"url\": \"/api/v1/collected-papers/huang-stoica-xia-zhong-2020-tree-equations-nonconstant/files/source?version=2\"}, \"work\": \"huang-stoica-xia-zhong-2020-tree-equations-nonconstant\"}",
+        "revision": "d97471f1e2b497bedd2bb6de79f83323c5216199",
+        "sha256": "7930be62aa51b1309f8cc8cac63a12a552d7a7c1f15b73987fc5d4ab0eb7870b"
+      },
+      "state": "preparing",
+      "target_digest": "2ebf8caa8c5cdf14e377dabccf71aba440251a711f98538535213a5546afc9ed"
+    }
+  }
 }
