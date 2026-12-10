@@ -24,6 +24,30 @@
           "value": "Huang–Stoica–Xia–Zhong 猜想其树运动方程的正解必为常数。显式解可直接检验该猜想;这里每个分支顶点的关联边长相等,从而推翻了“局部相等”版本的猜想。\n\n证明是直接计算。恒等式 $a(r+1)=r^2+1$ 给出 $R_{v_n}=s_n$;分支顶点的关联边长相等,故其比值为 $s_n$。然后在脊边、连接边和分支边三类边上验证残差 $E_{ij}=0$。由于 $r\\ne1$,脊边长度互不相同。"
         }
       },
+      "review": {
+        "boundary_cases": "$r=1$ is excluded (it gives the constant solution, as the note remarks); $q=1$ excluded (no branches); $t>0$ strictly.",
+        "correspondence": {
+          "conclusion": "The graph is a tree (connected, acyclic) in which every vertex has exactly $q+1$ neighbours (so it realizes $T_q$); the lengths are positive, symmetric and satisfy $\\E_{ij}=0$ on every edge; $\\ell(v_nv_{n+1})=as_n$, attachment and branch edges at $n$ have length $s_n$; $R_{v_n}=s_n$ and $R_i=s_n$ at every vertex of a branch attached at $v_n$; the length assignment is not constant.",
+          "correspondence": "The concrete model `SpineVert q` with `spineRel` (spine n ~ spine (n+1); spine n ~ branch n k []; branch n k w ~ branch n k (x :: w)) is exactly the proof's graph: spine vertices have 2 + (q-1) neighbours, branch vertices one parent and q children, and the conclusion explicitly requires `IsRegTree (spineGraph q) (q+1)`, so it is asserted to be a realization of T_q rather than assumed. `spineLen` gives a*t*r^(min n m) on spine edges (so v_n v_{n+1} gets a s_n symmetrically, with zpow over ℤ) and t*r^n on every attachment and branch edge at n; c_i, d_i, R_i and the residual E_ij are the source's eq:definitions and eq:motion verbatim. Hypotheses q ≥ 2, t > 0, r > 0, r ≠ 1 are exactly the theorem's, and the conclusions (positive symmetric solution, stated lengths, R = s_n at v_n and at every branch vertex at n, two edges of different length) are exactly the claimed content; Fin (q-1) is nonempty because q ≥ 2, so the ℕ subtraction is harmless.",
+          "definitions": "For a graph with positive symmetric edge lengths $\\ell_{ij}$: $c_i=\\sum_{j\\sim i}\\ell_{ij}^{-1}$, $d_i=\\sum_{j\\sim i}\\ell_{ij}^{-2}$, $R_i=c_i/d_i$. A (positive) solution is a positive symmetric length assignment with $\\E_{ij}=\\frac{R_i^2+R_j^2}{\\ell_{ij}}-R_i-R_j=0$ on every edge (eq. (3.1) of HSXZ, eq:motion). $T_q$ is the infinite $(q+1)$-regular tree. The construction: vertices are spine vertices $v_n$, $n\\in\\mathbb Z$, and for each $n$ and each of $q-1$ branch labels a copy of the rooted $q$-ary tree whose vertices are finite words over $\\{1,\\dots,q\\}$ (empty word joined to $v_n$, each word joined to its $q$ one-letter extensions). Lengths: $s_n=tr^n$, $a=(r^2+1)/(r+1)$; $\\ell(v_nv_{n+1})=as_n$; every branch edge at $n$ (including the attachment) has length $s_n$. Nonconstant means not all edge lengths are equal.",
+          "hypotheses": "$q\\ge2$ integer, $t>0$, $r>0$, $r\\ne1$.",
+          "reviewer": "site-review-JM1xy1vyIbwBxyx5pzUWBHYA6v1yAdHPf8o2LCzcpEc",
+          "scope": "Original curated target direct-a02dbbf2764b16192d8665a7 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "For a graph with positive symmetric edge lengths $\\ell_{ij}$, put $c_i=\\sum_{j\\sim i}\\ell_{ij}^{-1}$, $d_i=\\sum_{j\\sim i}\\ell_{ij}^{-2}$, $R_i=c_i/d_i$. A positive solution is a positive symmetric length assignment with $E_{ij}=\\frac{R_i^2+R_j^2}{\\ell_{ij}}-R_i-R_j=0$ on every edge. $T_q$ is the infinite $(q+1)$-regular tree. Fix an integer $q\\ge2$, $t>0$, $r>0$ with $r\\ne1$. Put $s_n=tr^n$ and $a=\\frac{r^2+1}{r+1}$. Take a bi-infinite spine $(v_n)_{n\\in\\mathbb Z}$ and attach to each $v_n$ exactly $q-1$ disjoint rooted $q$-ary trees. Give the spine edge $v_nv_{n+1}$ length $as_n$, and give every branch edge at $v_n$ (attachment edge included) length $s_n$. Then the graph is a tree in which every vertex has $q+1$ neighbours, the lengths form a positive solution, $R_{v_n}=s_n$ and $R_i=s_n$ at every vertex of a branch attached at $v_n$, and the lengths are not all equal."
+        },
+        "dependencies": "Only the definitions; the proof is the direct computation $a(r+1)=r^2+1$ giving $R_{v_n}=s_n$, and residual checks on the three edge types.",
+        "domains": "$q\\in\\mathbb N$, $t,r\\in\\mathbb R$, $n\\in\\mathbb Z$ (integer powers $r^n$), branch label in $\\{0,\\dots,q-2\\}$, words in $\\{1..q\\}^*$.",
+        "evidence": {
+          "audit_sha256": "6a747f0643145ecf4408b71dcf2b904dd1c0d584d7f5911afb1ce3adb6964be8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ce8e614bd3775a2bb8fb53994182c47130dea2350eeba70b39f7ba5be3968b67"
+        },
+        "nonvacuity": "Hypotheses are satisfied e.g. by $q=r=2$, $t=1$, the cubic example in the note (spine lengths $(5/3)2^n$, branch lengths $2^n$).",
+        "preparer": "site-publication-d97471f1e2b497bedd2bb6de79f83323c5216199",
+        "reviewer": "site-review-JM1xy1vyIbwBxyx5pzUWBHYA6v1yAdHPf8o2LCzcpEc",
+        "source_sha256": "7930be62aa51b1309f8cc8cac63a12a552d7a7c1f15b73987fc5d4ab0eb7870b",
+        "target_digest": "2ebf8caa8c5cdf14e377dabccf71aba440251a711f98538535213a5546afc9ed"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "d97471f1e2b497bedd2bb6de79f83323c5216199",
         "sha256": "7930be62aa51b1309f8cc8cac63a12a552d7a7c1f15b73987fc5d4ab0eb7870b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2ebf8caa8c5cdf14e377dabccf71aba440251a711f98538535213a5546afc9ed"
     }
   }
